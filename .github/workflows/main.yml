@@ -24,6 +24,22 @@ jobs:
           done
           cd evonybot
           sed -i '/please download ndk/d' app/build.gradle.kts
+          cat << 'EOF' > app/src/main/res/layout/activity_main.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <LinearLayout xmlns:android="http://android.com"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:orientation="vertical"
+              android:gravity="center"
+              android:padding="16dp">
+              <TextView
+                  android:id="@+id/tvStatus"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:text="EvonyBot Activo"
+                  android:textSize="20sp" />
+          </LinearLayout>
+          EOF
           gradle assembleDebug
 
       - name: Upload APK
