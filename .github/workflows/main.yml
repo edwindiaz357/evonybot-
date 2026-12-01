@@ -1,4 +1,4 @@
-name: Build APK
+APK
 
 on:
   push:
@@ -69,10 +69,3 @@ jobs:
           }
           EOF
           gradle assembleDebug
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: evonybot-apk
-          path: "**/build/outputs/apk/debug/*.apk"
-          
