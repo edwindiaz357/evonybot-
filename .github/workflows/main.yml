@@ -23,15 +23,11 @@ jobs:
             [ -f "$f" ] && tar -xzf "$f" 2>/dev/null || unzip -q "$f" 2>/dev/null || true
           done
           cd evonybot
-          if [ -f "gradlew" ]; then
-            sed -i 's/\r$//' gradlew
-            sh gradlew assembleDebug
-          else
-            gradle assembleDebug
-          fi
+          gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: evonybot-apk
           path: "**/build/outputs/apk/debug/*.apk"
+          
