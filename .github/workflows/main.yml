@@ -31,14 +31,42 @@ jobs:
               android:layout_height="match_parent"
               android:orientation="vertical"
               android:gravity="center"
-              android:padding="16dp">
+              android:padding="24dp">
               <TextView
                   android:id="@+id/tvStatus"
                   android:layout_width="wrap_content"
                   android:layout_height="wrap_content"
-                  android:text="EvonyBot Activo"
-                  android:textSize="20sp" />
+                  android:text="EvonyBot Listo"
+                  android:textSize="22sp"
+                  android:layout_marginBottom="16dp" />
+              <Button
+                  android:id="@+id/btnStart"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:text="Iniciar Asistente" />
           </LinearLayout>
+          EOF
+          cat << 'EOF' > app/src/main/kotlin/com/example/evonybot/MainActivity.kt
+          package com.example.evonybot
+
+          import android.app.Activity
+          import android.os.Bundle
+          import android.widget.Button
+          import android.widget.TextView
+          import android.widget.Toast
+
+          class MainActivity : Activity() {
+              override fun onCreate(savedInstanceState: Bundle?) {
+                  super.onCreate(savedInstanceState)
+                  setContentView(R.layout.activity_main)
+                  val status = findViewById<TextView>(R.id.tvStatus)
+                  val btn = findViewById<Button>(R.id.btnStart)
+                  btn.setOnClickListener {
+                      status.text = "EvonyBot Activo"
+                      Toast.makeText(this, "Bot iniciado", Toast.LENGTH_SHORT).show()
+                  }
+              }
+          }
           EOF
           gradle assembleDebug
 
@@ -47,3 +75,4 @@ jobs:
         with:
           name: evonybot-apk
           path: "**/build/outputs/apk/debug/*.apk"
+          
