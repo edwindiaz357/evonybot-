@@ -1,15 +1,31 @@
-Extract and Build Debug APK
+name: Build APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Extract and Build Debug APK
         run: |
           for f in *.tar.gz *.zip; do
             [ -f "$f" ] && tar -xzf "$f" 2>/dev/null || unzip -q "$f" 2>/dev/null || true
           done
-          BUILD_FILE=$(find . -name "build.gradle" -o -name "build.gradle.kts" | grep -v "/app/" | head -n 1)
-          PROJ_DIR=$(dirname "$BUILD_FILE")
-          echo "Compilando en: $PROJ_DIR"
-          cd "$PROJ_DIR"
-          if [ -f "./gradlew" ]; then
-            chmod +x gradlew
-            ./gradlew assembleDebug
+          cd evonybot
+          if [ -f "gradlew" ]; then
+            sed -i 's/\r$//' gradlew
+            sh gradlew assembleDebug
           else
             gradle assembleDebug
           fi
@@ -19,5 +35,3 @@ Extract and Build Debug APK
         with:
           name: evonybot-apk
           path: "**/build/outputs/apk/debug/*.apk"
-
-          
