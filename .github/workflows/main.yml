@@ -23,6 +23,7 @@ jobs:
             [ -f "$f" ] && tar -xzf "$f" 2>/dev/null || unzip -q "$f" 2>/dev/null || true
           done
           cd evonybot
+          sed -i '/please download ndk/d' app/build.gradle.kts
           gradle assembleDebug
 
       - name: Upload APK
