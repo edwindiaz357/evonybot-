@@ -31,4 +31,3 @@ jobs:
         with:
           name: evonybot-apk
           path: "**/build/outputs/apk/debug/*.apk"
-          
