@@ -1,1 +1,36 @@
-{"name":"Build APK","on":["push"],"jobs":{"build":{"runs-on":"ubuntu-latest","steps":[{"uses":"actions/checkout@v4"},{"uses":"actions/setup-java@v4","with":{"distribution":"temurin","java-version":"17"}},{"name":"Build","run":"yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true && tar -xzf evonybot.tar.gz && cd evonybot && sed -i '/ndkVersion/d' app/build.gradle* && echo PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPExpbmVhckxheW91dCB4bWxuczphbmRyb2lkPSJodHRwOi8vc2NoZW1hcy5hbmRyb2lkLmNvbS9hcGsvcmVzL2FuZHJvaWQiIGFuZHJvaWQ6bGF5b3V0X3dpZHRoPSJtYXRjaF9wYXJlbnQiIGFuZHJvaWQ6bGF5b3V0X2hlaWdodD0ibWF0Y2hfcGFyZW50IiBhbmRyb2lkOm9yaWVudGF0aW9uPSJ2ZXJ0aWNhbCIgYW5kcm9pZDpncmF2aXR5PSJjZW50ZXIiIGFuZHJvaWQ6cGFkZGluZz0iMjRkcCIgYW5kcm9pZDpiYWNrZ3JvdW5kPSIjMTIxMjEyIj4KPFRleHRWaWV3IGFuZHJvaWQ6aWQ9IkAraWQvdHZUaW1lciIgYW5kcm9pZDpsYXlvdXRfd2lkdGg9IndyYXBfY29udGVudCIgYW5kcm9pZDpsYXlvdXRfaGVpZ2h0PSJ3cmFwX2NvbnRlbnQiIGFuZHJvaWQ6dGV4dD0iRXZvbnkgQm90IExpc3RvIiBhbmRyb2lkOnRleHRDb2xvcj0iI0ZGRkZGRiIgYW5kcm9pZDp0ZXh0U2l6ZT0iMjZzcCIgYW5kcm9pZDpsYXlvdXRfbWFyZ2luQm90dG9tPSIyNGRwIi8+CjxCdXR0b24gYW5kcm9pZDppZD0iQCppZC9idG5SYWxseSIgYW5kcm9pZDpsYXlvdXRfd2lkdGg9Im1hdGNoX3BhcmVudCIgYW5kcm9pZDpsYXlvdXRfaGVpZ2h0PSJ3cmFwX2NvbnRlbnQiIGFuZHJvaWQ6dGV4dD0iVW5pcnNlIGEgUmFsbHkiIGFuZHJvaWQ6bGF5b3V0X21hcmdpbkJvdHRvbT0iMTJkcCIvPgo8QnV0dG9uIGFuZHJvaWQ6aWQ9IkAraWQvYnRuUmVjb2xlY3RhciIgYW5kcm9pZDpsYXlvdXRfd2lkdGg9Im1hdGNoX3BhcmVudCIgYW5kcm9pZDpsYXlvdXRfaGVpZ2h0PSJ3cmFwX2NvbnRlbnQiIGFuZHJvaWQ6dGV4dD0iUmVjb2xlY3RhciBSZWN1cnNvcyIvPgo8L0xpbmVhckxheW91dD4K | base64 -d > app/src/main/res/layout/activity_main.xml && echo cGFja2FnZSBjb20uZXhhbXBsZS5ldm9ueWJvdAppbXBvcnQgYW5kcm9pZC5vcy5CdW5kbGUKaW1wb3J0IGFuZHJvaWQub3MuQ291bnREb3duVGltZXIKaW1wb3J0IGFuZHJvaWQud2lkZ2V0LkJ1dHRvbgppbXBvcnQgYW5kcm9pZC53aWRnZXQuVGV4dFZpZXcKaW1wb3J0IGFuZHJvaWQud2lkZ2V0LlRvYXN0CmltcG9ydCBhbmRyb2lkeC5hcHBjb21wYXQuYXBwLkFwcENvbXBhdEFjdGl2aXR5CmNsYXNzIE1haW5BY3Rpdml0eSA6IEFwcENvbXBhdEFjdGl2aXR5KCkgewogICAgcHJpdmF0ZSB2YXIgdGltZXI6IENvdW50RG93blRpbWVyPyA9IG51bGwKICAgIG92ZXJyaWRlIGZ1biBvbkNyZWF0ZShzYXZlZEluc3RhbmNlU3RhdGU6IEJ1bmRsZT8pIHsKICAgICAgICBzdXBlci5vbkNyZWF0ZShzYXZlZEluc3RhbmNlU3RhdGUpCiAgICAgICAgc2V0Q29udGVudFZpZXcoUi5sYXlvdXQuYWN0aXZpdHlfbWFpbikKICAgICAgICB2YWwgdHZUaW1lciA9IGZpbmRWaWV3QnlJZDxUZXh0Vmlldz4oUi5pZC50dlRpbWVyKQogICAgICAgIGZpbmRWaWV3QnlJZDxCdXR0b24+KFIuaWQuYnRuUmFsbHkpLnNldE9uQ2xpY2tMaXN0ZW5lciB7IGluaWNpYXJDaWNsbyh0dlRpbWVyLCAiUmFsbHkgQWN0aXZvIiwgNzIwMDAwMEwpIH0KICAgICAgICBmaW5kVmlld0J5SWQ8QnV0dG9uPihSLmlkLmJ0blJlY29sZWN0YXIpLnNldE9uQ2xpY2tMaXN0ZW5lciB7IGluaWNpYXJDaWNsbyh0dlRpbWVyLCAiUmVjb2xlY3RhbmRvIiwgMTQ0MDAwMDBMKSB9CiAgICB9CiAgICBwcml2YXRlIGZ1biBpbmljaWFyQ2ljbG8odHY6IFRleHRWaWV3LCBtb2RvOiBTdHJpbmcsIG1zOiBMb25nKSB7CiAgICAgICAgdGltZXI/LmNhbmNlbCgpCiAgICAgICAgVG9hc3QubWFrZVRleHQodGhpcywgbW9kbywgVG9hc3QuTEVOR1RIX1NIT1JUKShowoKICAgICAgICB0aW1lciA9IG9iamVjdCA6IENvdW50RG93blRpbWVyKG1zLCAxMDAwTCkgewogICAgICAgICAgICBvdmVycmlkZSBmdW4gb25UaWNrKHI6IExvbmcpIHsKICAgICAgICAgICAgICAgIHZhbCBzID0gciAvIDEwMDAKICAgICAgICAgICAgICAgIHR2LnRleHQgPSAiJG1vZG86ICR7cyAvIDM2MDB9aCAkeyhzICUgMzYwMCkgLyA2MH1tICR7cyAlIDYwfXMiCiAgICAgICAgICAgIH0KICAgICAgICAgICAgb3ZlcnJpZGUgZnVuIG9uRmluaXNoKCkgeyB0di50ZXh0ID0gIiRtb2RvOiBDb21wbGV0YWRvIiB9CiAgICAgICAgfS5zdGFydCgpCiAgICB9Cn0K | base64 -d > app/src/main/kotlin/com/example/evonybot/MainActivity.kt && gradle assembleDebug"},{"uses":"actions/upload-artifact@v4","with":{"name":"evonybot-apk","path":"evonybot/app/build/outputs/apk/debug/app-debug.apk"}}]}}}
+name: Build APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Extract project
+        run: |
+          if [ -f "evonybot.tar.gz" ]; then
+            tar -xzf evonybot.tar.gz
+          fi
+          ls -la
+
+      - name: Build Debug APK
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: evonybot-apk
+          path: "**/build/outputs/apk/debug/*.apk"
